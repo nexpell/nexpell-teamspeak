@@ -1,0 +1,8 @@
+{
+    "name": "TeamSpeak",
+    "slug": "teamspeak",
+    "version": "1.0.0",
+    "author": "Nexpell",
+    "description": "TeamSpeak server integration",
+    "api_version": 1
+}

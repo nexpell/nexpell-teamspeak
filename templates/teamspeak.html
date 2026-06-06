@@ -1,0 +1,151 @@
+<!-- teamspeak_head -->
+<div class="head-boxes {class}">
+    <span class="head-boxes-head">{title}</span>
+    <h2 class="head-h2">
+        <span class="head-boxes-title">{title}</span>
+    </h2>
+    <p class="head-boxes-foot">{subtitle}</p>
+</div>
+<!-- END -->
+<!-- teamspeak_main -->
+
+<div class="card">
+    <div class="card-header">
+        <i class="bi bi-headset"></i> Teamspeak
+    </div>
+
+    <div class="card-body">
+
+        <div class="row g-3">
+
+            {servers}
+
+        </div>
+
+    </div>
+</div>
+
+<!-- END -->
+
+<!-- teamspeak_server_item -->
+<div class="col-12 px-0 border-bottom pb-2 mb-4" style="border-color: var(--bs-border-color);">
+
+  <div class="row g-4 mx-0">
+
+    <!-- SERVER INFO -->
+    <div class="col-12 col-lg-6">
+      <div class="h3 fw-bold text-primary mb-3">
+        SERVER INFO
+      </div>
+
+      <div class="p-3 mb-3 border-start border-3 border-primary rounded" style="border-top: 1px solid color-mix(in srgb, var(--bs-primary, #0d6efd) 22%, transparent) !important; border-right: 1px solid color-mix(in srgb, var(--bs-primary, #0d6efd) 22%, transparent) !important; border-bottom: 1px solid color-mix(in srgb, var(--bs-primary, #0d6efd) 22%, transparent) !important; background-color: color-mix(in srgb, var(--nx-color-card-bg, var(--bs-card-bg, var(--bs-body-bg, #fff))) 88%, var(--bs-primary, #0d6efd) 12%) !important; color: var(--nx-color-on-surface, var(--bs-body-color, #212529)) !important;">
+        <div class="small mb-1">Server Adresse</div>
+        <div class="fw-semibold fs-5">
+          {server_name}
+        </div>
+      </div>
+
+      <div class="p-3 mb-3 border-start border-3 border-primary rounded" style="border-top: 1px solid color-mix(in srgb, var(--bs-primary, #0d6efd) 22%, transparent) !important; border-right: 1px solid color-mix(in srgb, var(--bs-primary, #0d6efd) 22%, transparent) !important; border-bottom: 1px solid color-mix(in srgb, var(--bs-primary, #0d6efd) 22%, transparent) !important; background-color: color-mix(in srgb, var(--nx-color-card-bg, var(--bs-card-bg, var(--bs-body-bg, #fff))) 88%, var(--bs-primary, #0d6efd) 12%) !important; color: var(--nx-color-on-surface, var(--bs-body-color, #212529)) !important;">
+        <div class="small mb-1">Status</div>
+        <div class="fw-semibold text-success">
+          {server_status}
+        </div>
+      </div>
+
+      <div class="p-3 border-start border-3 border-primary rounded" style="border-top: 1px solid color-mix(in srgb, var(--bs-primary, #0d6efd) 22%, transparent) !important; border-right: 1px solid color-mix(in srgb, var(--bs-primary, #0d6efd) 22%, transparent) !important; border-bottom: 1px solid color-mix(in srgb, var(--bs-primary, #0d6efd) 22%, transparent) !important; background-color: color-mix(in srgb, var(--nx-color-card-bg, var(--bs-card-bg, var(--bs-body-bg, #fff))) 88%, var(--bs-primary, #0d6efd) 12%) !important; color: var(--nx-color-on-surface, var(--bs-body-color, #212529)) !important;">
+        <div class="small mb-1">Info</div>
+        <div class="small">
+          Echtzeit-Anzeige aller Channels und User. Die Daten werden automatisch aktualisiert.
+        </div>
+      </div>
+    </div>
+
+    <!-- LIVE VIEWER -->
+    <div class="col-12 col-lg-6">
+      <div class="h3 fw-bold text-primary mb-3">
+        LIVE VIEWER
+      </div>
+
+      <!-- 🔥 FIX: Background auf CARD -->
+      <div class="card border border-secondary-subtle" style="background-color: var(--nx-color-card-bg, var(--bs-card-bg, var(--bs-body-bg, #fff))) !important; color: var(--nx-color-on-surface, var(--bs-body-color, #212529)) !important;">
+
+        <div class="card-body" style="background-color: var(--nx-color-card-bg, var(--bs-card-bg, var(--bs-body-bg, #fff))) !important; color: var(--nx-color-on-surface, var(--bs-body-color, #212529)) !important;">
+
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <div>{server_name}</div>
+            <div class="text-secondary small">{server_used} / {server_max}</div>
+          </div>
+
+          <div id="ts-live-{serverID}"
+               class="ts-tree small"
+               style="color: var(--nx-color-on-surface, var(--bs-body-color, #212529)) !important;"
+               data-cache="{cache_time}"
+               data-mode="content">
+            {tree_html}
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+<!-- END -->
+
+<!-- teamspeak_server_widget_item -->
+<div class="col-12">
+    <div class="card">
+
+        <div class="card-header">
+            <div>
+                <small>{server_name}</small>
+            </div>
+
+            <div class="text-muted small">
+                User: {server_used} / {server_max}
+            </div>
+        </div>
+
+        <!-- BODY -->
+        <div class="card-body p-1">
+            <!-- ❗ NUR DAS wird per AJAX ersetzt -->
+               <div id="ts-live-{serverID}"
+     class="ts-tree"
+     data-cache="{cache_time}"
+     data-mode="widget">
+                    {tree_html}
+                </div>
+            
+        </div>
+
+
+    </div>    
+</div>
+<!-- END -->
+
+<!-- teamspeak_widget -->
+{foreach servers as server}
+    <div class="card glass-card mb-2">
+        <div class="card-body text-center py-3">
+
+            <div class="fw-semibold mb-1">
+                {server.title}
+            </div>
+
+            {if server.online}
+                <span class="badge bg-success">
+                    <i class="bi bi-broadcast"></i>
+                TeamSpeak Online ({server.used}/{server.max})
+                </span>
+            {else}
+                <span class="badge bg-warning">
+                    <i class="bi bi-broadcast-off"></i>
+                Server offline
+                </span>
+            {endif}
+
+        </div>
+    </div>
+{/foreach}
+<!-- END -->
